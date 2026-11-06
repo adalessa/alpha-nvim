@@ -4,6 +4,15 @@ return {
     dep_of = { "laravel.nvim" },
   },
   {
+    -- optional local plugin, only loaded when the checkout exists
+    "laravel_tenant",
+    enabled = vim.fn.isdirectory(vim.fn.expand("~/code/plugins/laravel_tenant.nvim")) == 1,
+    dep_of = { "laravel.nvim" },
+    load = function()
+      vim.opt.rtp:append(vim.fn.expand("~/code/plugins/laravel_tenant.nvim"))
+    end,
+  },
+  {
     "laravel.nvim",
     for_cat = "laravel",
     event = {
