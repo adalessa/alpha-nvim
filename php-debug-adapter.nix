@@ -1,11 +1,11 @@
-{ pkgs, fetchurl, stdenv }:
+{ pkgs }:
 
 # TODO: at some point test a newer version
-stdenv.mkDerivation {
+pkgs.stdenv.mkDerivation {
   name = "php-debug-adapter";
-  version = "1.33.1";
+  version = "1.40.0";
 
-  src = fetchurl {
+  src = pkgs.fetchurl {
     url = "https://github.com/xdebug/vscode-php-debug/releases/download/v1.40.0/php-debug-1.40.0.vsix";
     sha256 = "sha256:07cc7de78fe796d45972e5fdcb5358bb926b0c6898c6e3c8352b356e0b429d60";
   };
@@ -30,4 +30,3 @@ stdenv.mkDerivation {
     chmod +x "$out/bin/php-debug-adapter"
   '';
 }
-

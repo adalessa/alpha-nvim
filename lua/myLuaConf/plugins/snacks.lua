@@ -1,5 +1,6 @@
 return {
   "snacks.nvim",
+  for_cat = "general.always",
   lazy = false,
   after = function(plugin)
     require("snacks").setup({

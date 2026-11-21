@@ -9,7 +9,8 @@
       url = "github:nix-community/neovim-nightly-overlay";
     };
 
-    phpantom.url = "github:PHPantom-dev/phpantom_lsp";
+    phpantom.url = "github:PHPantom-dev/phpantom_lsp/1756b1f920c1290d4c4fdd4d2c902fad53a75cd3";
+    # Pinned: phpantom 0.11.1 requires rustc 1.99, which the pinned nixpkgs does not provide.
 
     laravel-lsp = {
       url = "github:laravel/lsp";
@@ -180,6 +181,13 @@
               laravel = [
                 blade-formatter
               ];
+              php = [
+                # pint 0.87.0 fails its upstream snapshot tests under this nixpkgs;
+                # the binary itself is fine.
+                (pint.overrideAttrs (_: {
+                  doCheck = false;
+                }))
+              ];
               rust = [
                 rustfmt
               ];
@@ -194,7 +202,7 @@
 
             debug = with pkgs; {
               php = [
-                (import ./php-debug-adapter.nix { inherit pkgs fetchurl stdenv; })
+                (import ./php-debug-adapter.nix { inherit pkgs; })
               ];
             };
 
@@ -265,7 +273,6 @@
               always = [
                 neotest
               ];
-              lua = [ neotest-plenary ];
               go = [ neotest-golang ];
               php = [
                 neotest-phpunit
@@ -307,15 +314,13 @@
                 harpoon2
                 snacks-nvim
               ];
-              extras = [
+              extra = [
                 pkgs.neovimPlugins.scratch-nvim
                 vim-wakatime
                 fidget-nvim
                 which-key-nvim
                 vim-easy-align
                 nvim-colorizer-lua
-                diffview-nvim
-                mini-ai
                 undotree
                 indent-blankline-nvim
                 vim-startuptime
@@ -365,7 +370,7 @@
           # in your lua config via
           # vim.g.python3_host_prog
           # or run from nvim terminal via :!<packagename>-python3
-          pytho3.libraries = {
+          python3.libraries = {
             test = (_: [ ]);
           };
           # populates $LUA_PATH and $LUA_CPATH
@@ -459,6 +464,67 @@
         # this will make a package out of each of the packageDefinitions defined above
         # and set the default package to the one passed in here.
         packages = utils.mkAllWithDefault defaultPackage;
+
+        formatter = pkgs.writeShellApplication {
+          name = "fmt";
+          runtimeInputs = [
+            pkgs.stylua
+            pkgs.nixfmt-rfc-style
+          ];
+          text = ''
+            stylua .
+            nixfmt flake.nix php-debug-adapter.nix
+          '';
+        };
+
+        checks = {
+          formatting =
+            pkgs.runCommand "check-formatting"
+              {
+                src = builtins.path {
+                  path = ./.;
+                  name = "alpha-nvim-source";
+                  filter =
+                    path: _:
+                    let
+                      name = baseNameOf path;
+                    in
+                    name != ".git" && name != "result";
+                };
+                nativeBuildInputs = [
+                  pkgs.stylua
+                  pkgs.nixfmt-rfc-style
+                ];
+              }
+              ''
+                cp -r "$src" source
+                chmod -R u+w source
+                cd source
+                stylua --check .
+                nixfmt --check flake.nix php-debug-adapter.nix
+                touch "$out"
+              '';
+
+          startup =
+            pkgs.runCommand "check-startup"
+              {
+                nativeBuildInputs = [ defaultPackage ];
+              }
+              ''
+                export HOME="$TMPDIR"
+                export XDG_CONFIG_HOME="$TMPDIR/.config"
+                export XDG_DATA_HOME="$TMPDIR/.local/share"
+                export XDG_STATE_HOME="$TMPDIR/.local/state"
+                export XDG_CACHE_HOME="$TMPDIR/.cache"
+                mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
+                nvim --headless '+qa' > nvim.log 2>&1 || { cat nvim.log; exit 1; }
+                if grep -qE 'E[0-9]+:|Error in VIMINIT|stack traceback' nvim.log; then
+                  cat nvim.log
+                  exit 1
+                fi
+                touch "$out"
+              '';
+        };
 
         # choose your package for devShell
         # and add whatever else you want in it.

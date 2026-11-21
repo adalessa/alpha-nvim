@@ -1,5 +1,4 @@
 vim.keymap.set({ "n" }, "<leader>fm", function()
-  -- TODO: replace to read all from directory
   local schemas = vim
     .iter({
       "_mutation.yaml",

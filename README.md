@@ -26,7 +26,7 @@ If you don't use Nix, you can clone this repository like any other configuration
 
 ### Usage
 
-When starting in a Nix environment, packages already obtained by Nix will not be downloaded by lazy. However, it will still work even if not included with Nix, as lazy will download them.
+When starting in a Nix environment, plugins and tools come from Nix and are not downloaded at runtime. Outside Nix, the configuration loads whatever is already on the Neovim runtimepath; it does not install plugins itself.
 
 ### External Dependencies
 
@@ -51,9 +51,13 @@ This configuration relies on several external tools and language servers to prov
 - [Gopls](https://github.com/golang/tools/tree/master/gopls)
 - [Go tools](https://github.com/golang/tools)
 
+The `go` category is disabled by default in `flake.nix`.
+
 #### Python Development
 - [Python 3.12](https://github.com/python/cpython)
 - [Python LSP Server](https://github.com/python-lsp/python-lsp-server)
+
+The `python` category is disabled by default in `flake.nix`.
 
 #### JavaScript/Web Development
 - [Node.js](https://github.com/nodejs/node)
@@ -84,7 +88,7 @@ Si usas Nix, esta configuración incluye un flake que puedes integrar directamen
 Si no usas Nix, puedes clonar este repositorio como cualquier otra configuración. El wrapper de nixCats asegura que ambos enfoques funcionen sin problemas.
 
 
-Cuando iniciamos en un ambiente de Nix, los paquetes ya obtenidos por Nix no serán descargados por lazy. Sin embargo, incluso funcionará si no se incluye con Nix, ya que lazy los descargará.
+Cuando iniciamos en un ambiente de Nix, los plugins y herramientas provienen de Nix y no se descargan en tiempo de ejecución. Fuera de Nix, la configuración carga lo que ya esté en el runtimepath de Neovim; no instala plugins por sí misma.
 
 ### Dependencias Externas
 
@@ -109,9 +113,13 @@ Esta configuración depende de varias herramientas externas y servidores de leng
 - [Gopls](https://github.com/golang/tools/tree/master/gopls)
 - [Herramientas de Go](https://github.com/golang/tools)
 
+La categoría `go` está deshabilitada por defecto en `flake.nix`.
+
 #### Desarrollo Python
 - [Python 3.12](https://github.com/python/cpython)
 - [Servidor LSP de Python](https://github.com/python-lsp/python-lsp-server)
+
+La categoría `python` está deshabilitada por defecto en `flake.nix`.
 
 #### Desarrollo JavaScript/Web
 - [Node.js](https://github.com/nodejs/node)

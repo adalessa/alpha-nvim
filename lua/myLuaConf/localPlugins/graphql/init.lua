@@ -143,7 +143,11 @@ function M.pick(opts)
         picker:close()
         if item then
           local cwd = vim.uv.cwd()
-          Snacks.picker.grep({ search = item.value.name, pattern = ".feature", dirs = { cwd .. "/tests/Functional/features/" } })
+          Snacks.picker.grep({
+            search = item.value.name,
+            pattern = ".feature",
+            dirs = { cwd .. "/tests/Functional/features/" },
+          })
         end
       end,
     },

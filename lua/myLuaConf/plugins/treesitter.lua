@@ -1,6 +1,7 @@
 return {
   {
     "nvim-treesitter",
+    for_cat = "general.treesitter",
     lazy = false,
     after = function(plugin)
       ---@param buf integer
@@ -60,19 +61,8 @@ return {
   },
   {
     "treesitter-textobjects",
+    for_cat = "general.treesitter",
     lazy = false,
-    before = function(plugin)
-      -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects/tree/main?tab=readme-ov-file#using-a-package-manager
-      -- Disable entire built-in ftplugin mappings to avoid conflicts.
-      -- See https://github.com/neovim/neovim/tree/master/runtime/ftplugin for built-in ftplugins.
-      vim.g.no_plugin_maps = true
-
-      -- Or, disable per filetype (add as you like)
-      -- vim.g.no_python_maps = true
-      -- vim.g.no_ruby_maps = true
-      -- vim.g.no_rust_maps = true
-      -- vim.g.no_go_maps = true
-    end,
     after = function(plugin)
       require("nvim-treesitter-textobjects").setup({
         select = {

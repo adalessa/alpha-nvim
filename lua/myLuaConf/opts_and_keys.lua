@@ -48,8 +48,8 @@ vim.o.termguicolors = true
 vim.o.laststatus = 3
 vim.o.conceallevel = 1
 
--- Disable php by filetype mappings
-vim.g.no_php_maps = 1
+-- Disable php built-in mappings
+-- (moved to myLuaConf/globals.lua)
 
 vim.api.nvim_create_autocmd("FileType", {
   desc = "remove formatoptions",
@@ -63,7 +63,7 @@ vim.api.nvim_create_autocmd("FileType", {
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.hl_op({higroup = 'Visual', timeout = '300'})
+    vim.hl.hl_op({ higroup = "Visual", timeout = "300" })
   end,
   group = highlight_group,
   pattern = "*",
@@ -71,7 +71,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.g.netrw_liststyle = 0
 vim.g.netrw_banner = 0
-
 
 vim.keymap.set({ "n" }, "<c-j>", ":cnext<cr>", {})
 vim.keymap.set({ "n" }, "<c-k>", ":cprev<cr>", {})
@@ -84,13 +83,12 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent in and keeps the selection" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goes to next result on the search and put the cursor in the middle" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Goes to prev result on the search and put the cursor in the middle" })
 
-
 -- Remap Ctrl-Up to behave like Ctrl-a
-vim.api.nvim_set_keymap('n', '<C-Up>', '<C-a>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('i', '<C-Up>', '<C-a>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('v', '<C-Up>', '<C-a>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap("n", "<C-Up>", "<C-a>", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("i", "<C-Up>", "<C-a>", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("v", "<C-Up>", "<C-a>", { noremap = true, silent = true })
 
 -- Remap Ctrl-Down to behave like Ctrl-x
-vim.api.nvim_set_keymap('n', '<C-Down>', '<C-x>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('i', '<C-Down>', '<C-x>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('v', '<C-Down>', '<C-x>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap("n", "<C-Down>", "<C-x>", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("i", "<C-Down>", "<C-x>", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("v", "<C-Down>", "<C-x>", { noremap = true, silent = true })

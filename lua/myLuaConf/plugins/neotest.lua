@@ -6,7 +6,7 @@ end
 return {
   {
     "neotest-phpunit",
-    for_cat = "laravel",
+    for_cat = "testing.php",
     on_plugin = "neotest",
     after = function(plugin)
       table.insert(
@@ -21,7 +21,7 @@ return {
   },
   {
     "neotest-pest",
-    for_cat = "laravel",
+    for_cat = "testing.php",
     on_plugin = "neotest",
     after = add_adapter,
   },
@@ -32,7 +32,7 @@ return {
   -- },
   {
     "neotest-golang",
-    for_cat = "go",
+    for_cat = "testing.go",
     on_plugin = "neotest",
     after = function(plugin)
       table.insert(
@@ -46,7 +46,9 @@ return {
   {
     "neotest",
     for_cat = "testing",
-    after = function(plugin)
+    after = function()
+      -- Behat adapter for .feature files; loaded lazily so neotest is available.
+      table.insert(adapters, require("myLuaConf.localPlugins.neotest-behat"))
       require("neotest").setup({
         adapters = adapters,
       })
