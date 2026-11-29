@@ -58,7 +58,12 @@
     let
       inherit (inputs.nixCats) utils;
       luaPath = ./.;
-      forEachSystem = utils.eachSystem nixpkgs.lib.platforms.all;
+      # Only the platforms this config is used on: x86_64 Linux and Apple
+      # Silicon macOS. Add a system here if that ever changes.
+      forEachSystem = utils.eachSystem [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
       # the following extra_pkg_config contains any values
       # which you want to pass to the config set of nixpkgs
       # import nixpkgs { config = extra_pkg_config; inherit system; }
