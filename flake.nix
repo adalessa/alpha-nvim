@@ -218,7 +218,9 @@
             general = with pkgs; [
               wakatime-cli
               ghostscript
-              tetex
+              # snacks.image renders LaTeX previews with pdflatex; tetex and the
+              # texlive.combined.* schemes are removed/deprecated in nixpkgs.
+              texliveBasic
               mermaid-cli
               fd
               ripgrep
@@ -469,7 +471,7 @@
           name = "fmt";
           runtimeInputs = [
             pkgs.stylua
-            pkgs.nixfmt-rfc-style
+            pkgs.nixfmt
           ];
           text = ''
             stylua .
@@ -493,7 +495,7 @@
                 };
                 nativeBuildInputs = [
                   pkgs.stylua
-                  pkgs.nixfmt-rfc-style
+                  pkgs.nixfmt
                 ];
               }
               ''
@@ -579,7 +581,10 @@
         nixosModules.default = nixosModule;
         homeModules.default = homeModule;
 
-        inherit utils nixosModule homeModule;
+        # `nixosModule` and `utils` are deliberately not re-exported: Nix warns
+        # that `nixosModule` is deprecated and that `utils` is not a flake
+        # output, and nothing consumes either (use nixosModules.default).
+        inherit homeModule;
         inherit (utils) templates;
       }
     );
